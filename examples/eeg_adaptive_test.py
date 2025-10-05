@@ -10,7 +10,7 @@ from eeg_learning.device.device_manager import DeviceManager
 from eeg_learning.core.eeg_processor import EEGProcessor
 from eeg_learning.testing.adaptive_test import AdaptiveTest
 from eeg_learning.testing.question_bank import QuestionBank
-from eeg_learning.data.models import Student
+from eeg_learning.data.models import Student, EEGReading
 from eeg_learning.utils.logging_config import setup_logging
 
 def emulate_eeg_data() -> dict:
@@ -97,7 +97,7 @@ async def main():
             await asyncio.sleep(0.1)
 
             # Emulate EEG data if not using a real device
-            if not device.is_connected:
+            if not device.connected:
                 reading_data = emulate_eeg_data()
                 reading = EEGReading(
                     timestamp=datetime.now(),

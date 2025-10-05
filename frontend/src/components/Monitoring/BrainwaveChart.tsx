@@ -11,7 +11,7 @@ import {
   Legend
 } from 'chart.js';
 import { useMonitoringStore } from '../../store/monitoring';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 
 ChartJS.register(
   CategoryScale,
@@ -86,4 +86,4 @@ export default function BrainwaveChart() {
       <Line ref={chartRef} data={data} options={options} />
     </Box>
   );
-} 
+}  

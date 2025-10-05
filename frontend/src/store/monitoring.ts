@@ -1,4 +1,4 @@
-import create from 'zustand';
+import { create } from 'zustand';
 import { EEGReading, CognitiveState } from '../types/eeg';
 import { eegApi } from '../services/api';
 
@@ -7,6 +7,7 @@ interface MonitoringState {
   cognitiveStates: CognitiveState[];
   isMonitoring: boolean;
   error: string | null;
+  monitoringInterval: NodeJS.Timeout | null;
   startMonitoring: () => void;
   stopMonitoring: () => void;
   addReading: (reading: EEGReading) => void;
@@ -23,7 +24,7 @@ export const useMonitoringStore = create<MonitoringState>((set, get) => ({
   startMonitoring: () => {
     if (get().isMonitoring) return;
 
-    const monitoringInterval = setInterval(async () => {
+    const interval = setInterval(async () => {
       try {
         // Simulate reading from device
         const reading: EEGReading = {
@@ -46,7 +47,7 @@ export const useMonitoringStore = create<MonitoringState>((set, get) => ({
       }
     }, 4); // 250Hz sampling rate
 
-    set({ isMonitoring: true, error: null });
+    set({ isMonitoring: true, error: null, monitoringInterval: interval });
   },
 
   stopMonitoring: () => {
@@ -62,9 +63,9 @@ export const useMonitoringStore = create<MonitoringState>((set, get) => ({
     }));
   },
 
-  addCognitiveState: (state: CognitiveState) => {
+  addCognitiveState: (cogState: CognitiveState) => {
     set(state => ({
-      cognitiveStates: [...state.cognitiveStates.slice(-100), state]
+      cognitiveStates: [...state.cognitiveStates.slice(-100), cogState]
     }));
   },
-})); 
+}));     
